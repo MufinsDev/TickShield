@@ -1,27 +1,45 @@
-Minecraft Plugin License
+# Minecraft Plugin License
 
-Copyright (c) 2026 Mufin's
+> Copyright © 2026 Mufin's  
+> All rights reserved.
 
-This plugin is provided free of charge for personal and public use on Minecraft servers.
+---
 
-Permissions
-Users are allowed to:
-- use the plugin on their own servers,
-- modify the plugin configuration,
-- share the official download link of the plugin.
+## ✅ Permissions
 
-Restrictions
-Without permission from the author, users may NOT:
-- sell the plugin or any part of it,
-- claim the plugin as their own work,
-- redistribute modified versions of the plugin,
-- decompile or copy the source code for redistribution purposes.
+You are allowed to:
 
-Disclaimer
+- Use this plugin on private or public Minecraft servers
+- Modify the configuration files
+- Share the official download link
+
+---
+
+## ❌ Restrictions
+
+You are **NOT** allowed to:
+
+- Sell this plugin or any part of it
+- Claim this plugin as your own work
+- Redistribute modified versions
+- Leak, decompile, or copy the source code
+- Reupload this plugin to other websites without permission
+
+---
+
+## ⚠ Disclaimer
+
+This plugin is provided **"as is"**, without warranty of any kind.
+
 The author is not responsible for:
-- server damage,
-- data loss,
-- incompatibility with other plugins,
-- or any issues caused by using this plugin.
 
-By using this plugin, you agree to this license.
+- Server damage
+- Data loss
+- Plugin conflicts
+- Any issues caused by the use of this software
+
+---
+
+## 📌 Agreement
+
+By downloading, using, or distributing this plugin, you agree to this license.
