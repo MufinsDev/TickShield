@@ -1,6 +1,6 @@
 Minecraft Plugin License
 
-Copyright (c) 2026 Mfuin's
+Copyright (c) 2026 Mufin's
 
 This plugin is provided free of charge for personal and public use on Minecraft servers.
 
