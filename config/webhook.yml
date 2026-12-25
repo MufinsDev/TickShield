@@ -1,0 +1,58 @@
+# ============================================================
+#
+#   TickShield - Discord webhook
+#   Made by Mufin's
+#
+#   How to connect Discord:
+#     1. In Discord open your channel settings > Integrations > Webhooks
+#     2. Create a webhook and click "Copy Webhook URL"
+#     3. Paste it between the quotes at "url" below
+#     4. Run  /tickshield reload
+#     5. Run  /tickshield webhook  to send a test message
+#
+#   Keep the url secret. Anyone who has it can write to your channel.
+#
+# ============================================================
+
+
+# Version of this file. Do not change it. New options are added by themselves.
+config-version: 1
+
+
+# Turns all Discord messages on or off
+enabled: true
+
+# Your webhook url. Discord stays off while this is empty.
+url: ""
+
+# Name and picture shown in Discord. Leave the picture empty to use the one from Discord.
+username: "TickShield"
+avatar-url: ""
+
+# Name of this server shown in the messages. Useful when more servers use one channel.
+server-name: ""
+
+# Small picture in the corner of the message. Leave empty for none.
+# Placeholders: %uuid%, %player%
+thumbnail-url: "https://mc-heads.net/avatar/%uuid%/64"
+
+# What to send
+send:
+  flags: true
+  kicks: true
+  bans: true
+
+# Flags are sent only from this violation level (VL). Kicks and bans are always sent.
+minimum-vl: 5
+
+# Shortest time in seconds between two flags for the same player and the same check
+cooldown-seconds: 15
+
+# ID of the role to ping when a player is kicked or banned. Leave empty for no ping.
+mention-role-id: ""
+
+# Color of the message border
+colors:
+  flag: "#FDBA74"
+  kick: "#FB7185"
+  ban: "#DC2626"

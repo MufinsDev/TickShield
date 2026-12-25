@@ -1,0 +1,19 @@
+TickShield License
+Copyright (c) 2026 Mufin's. All rights reserved.
+
+You may:
+- download TickShield for free from the official GitHub page
+- use it on any number of your own servers
+- change its configuration and language files
+
+You may not, without written permission from Mufin's:
+- sell TickShield or upload it anywhere else
+- publish changed versions of it
+- remove or change the name of the author
+
+TickShield is provided "as is", without any warranty. The author is not
+responsible for any damage caused by using it, including wrong kicks or bans.
+
+TickShield needs the plugin PacketEvents, which is not part of this download.
+PacketEvents is made by retrooper and licensed under GPL-3.0:
+https://github.com/retrooper/packetevents

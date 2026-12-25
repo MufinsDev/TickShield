@@ -1,0 +1,367 @@
+# ============================================================
+#
+#   TickShield - anticheat for Paper 26.1 and newer
+#   Made by Mufin's
+#
+#   After changing this file run:  /tickshield reload
+#   All commands:                  /tickshield help
+#   Discord settings:              webhook.yml
+#   Texts and translations:        lang folder
+#
+# ============================================================
+
+
+# Version of this file. Do not change it.
+# When a new TickShield adds options, this file is updated by itself:
+# your settings stay and the old file is saved to the backups folder.
+config-version: 1
+
+
+# Language of all messages and menus.
+# Included: en (English), cs (Czech), de (German), pl (Polish)
+# To add your own, copy lang/en.yml, rename it (for example fr.yml),
+# translate it and write its name here (fr).
+language: en
+
+
+# Text in front of every message.
+# <brand> is the TickShield logo in your primary and secondary color.
+# You can also write your own, for example:
+#   "<gradient:#2DD4BF:#38BDF8><bold>MyServer</bold></gradient> <dark>»</dark> "
+prefix: "<brand> <dark>»</dark> "
+
+
+# Colors used in all messages and menus. Use hex colors, for example "#2DD4BF".
+# In the prefix and in the lang files you use them as tags: <primary>, <error>, ...
+colors:
+  # Main color, first color of the logo
+  primary: "#2DD4BF"
+  # Second color of the logo
+  secondary: "#38BDF8"
+  # Highlights
+  accent: "#FACC15"
+  # Enabled, saved, all good
+  success: "#4ADE80"
+  # Hacks, errors, disabled
+  error: "#FB7185"
+  # Violation level
+  warning: "#FDBA74"
+  # Normal text
+  text: "#F1F5F9"
+  # Less important text
+  muted: "#94A3B8"
+  # Separators and brackets
+  dark: "#64748B"
+  # Menu titles. The menu background is light, so keep this one dark.
+  title: "#0F5E6B"
+
+
+alerts:
+  # Show alerts in the server console too
+  console: true
+  # Shortest time in seconds between two alerts for the same player and the same check
+  cooldown-seconds: 1.5
+
+
+# Log files in plugins/TickShield/logs:
+#   players/<nick>.log   everything one player was flagged for
+#   hacks/<check>.log    everyone flagged by one check, for example Fly.log
+#   daily/<date>.log     everything that happened that day
+logs:
+  enabled: true
+  # Log files without a new record for this many days are deleted
+  keep-days: 30
+
+
+punishments:
+  # Move the player back when a movement hack is found
+  setback: true
+  # Cancel invalid hits, blocks and inventory clicks
+  cancel-actions: true
+  # Kick the player when a check reaches its kick value (see checks below)
+  kick: true
+  # How many violation points (VL) every check loses per minute
+  decay-per-minute: 4
+
+  ban:
+    # Ban players who keep cheating.
+    # Watch the alerts for a few days before you turn this on.
+    enabled: false
+    # Ban after this many kicks ...
+    kicks-before-ban: 3
+    # ... within this many hours
+    within-hours: 24
+    # Length of the ban in hours
+    duration-hours: 72
+    # Command used instead of the normal server ban. It runs from the console, without "/".
+    # Leave it empty ("") to use the normal server ban.
+    #
+    # Placeholders:
+    #   %player%    player name
+    #   %uuid%      player UUID
+    #   %check%     check that was failed, for example Fly
+    #   %vl%        violation level
+    #   %duration%  length of the ban, for example 72h
+    #   %hours%     length of the ban as a number, for example 72
+    #   %reason%    ban reason from the lang file
+    #
+    # Examples:
+    #   LiteBans:    "tempban %player% %duration% %reason%"
+    #   EssentialsX: "tempban %player% %duration% %reason%"
+    #   Permanent:   "ban %player% %reason%"
+    #
+    # More commands at once:
+    #   ban-command:
+    #     - "tempban %player% %duration% %reason%"
+    #     - "broadcast %player% was banned for %check%"
+    #
+    # If the command does not remove the player, TickShield kicks them after one second.
+    ban-command: ""
+
+
+sensitivity:
+  # Extra distance in blocks allowed for hits. Lower is stricter, 0.1 is recommended.
+  reach-tolerance: 0.1
+  # Highest allowed number of clicks per second
+  max-cps: 22
+  # Packets per second that count as spam. The player is blocked at three times this value.
+  max-packets-per-second: 900
+  # Seconds without a network answer before Blink reports the player
+  blink-seconds: 8
+
+
+exemptions:
+  # Skip Bedrock players who join through Geyser and Floodgate. They move differently.
+  bedrock-players: true
+  # Worlds where TickShield does nothing, for example ["lobby", "event"]
+  worlds: []
+
+
+update-checker:
+  # Look on GitHub whether a new version of TickShield is available.
+  # Nothing is downloaded or installed by itself.
+  enabled: true
+  # Tell admins about a new version when they join
+  notify-admins: true
+  # How often to look, in hours
+  check-every-hours: 12
+
+
+# ============================================================
+#   CHECKS
+#
+#   enabled  turns the check on or off
+#   alert    violation level (VL) at which admins get an alert
+#   kick     violation level (VL) at which the player is kicked, 0 = never
+#
+#   If a check reports honest players, raise its kick value or turn it off.
+# ============================================================
+checks:
+
+  # ----- Movement -----
+
+  # Flying, hovering and jumping too high
+  fly:
+    enabled: true
+    alert: 3
+    kick: 25
+
+  # Moving faster than the game allows
+  speed:
+    enabled: true
+    alert: 3
+    kick: 30
+
+  # Changing direction in mid air
+  strafe:
+    enabled: true
+    alert: 4
+    kick: 35
+
+  # Faking the ground to avoid fall damage
+  nofall:
+    enabled: true
+    alert: 2
+    kick: 15
+
+  # Walking on water and lava
+  jesus:
+    enabled: true
+    alert: 3
+    kick: 25
+
+  # Walking up blocks that are too high
+  step:
+    enabled: true
+    alert: 2
+    kick: 20
+
+  # No slowdown while eating, blocking or using a bow
+  noslow:
+    enabled: true
+    alert: 4
+    kick: 30
+
+  # Sprinting sideways or backwards
+  omnisprint:
+    enabled: true
+    alert: 4
+    kick: 35
+
+  # Elytra flight that ignores physics
+  elytrafly:
+    enabled: true
+    alert: 3
+    kick: 25
+
+  # Ignoring knockback
+  velocity:
+    enabled: true
+    alert: 3
+    kick: 18
+
+  # ----- Packets -----
+
+  # Running the game faster than normal
+  timer:
+    enabled: true
+    alert: 3
+    kick: 25
+
+  # Several movements in a single tick
+  multimove:
+    enabled: true
+    alert: 3
+    kick: 20
+
+  # Actions sent in the wrong order
+  post:
+    enabled: true
+    alert: 4
+    kick: 30
+
+  # Packets the real game never sends
+  badpackets:
+    enabled: true
+    alert: 1
+    kick: 6
+
+  # Flooding the server with packets
+  packetspam:
+    enabled: true
+    alert: 1
+    kick: 1
+
+  # Holding back packets and faking ping
+  blink:
+    enabled: true
+    alert: 3
+    kick: 15
+
+  # ----- Combat -----
+
+  # Hitting from too far away
+  reach:
+    enabled: true
+    alert: 3
+    kick: 18
+
+  # Hitting targets the player is not looking at
+  hitbox:
+    enabled: true
+    alert: 3
+    kick: 18
+
+  # Hitting through walls
+  wallhit:
+    enabled: true
+    alert: 2
+    kick: 15
+
+  # Hitting several targets in one tick
+  multiaura:
+    enabled: true
+    alert: 1
+    kick: 5
+
+  # Hitting without swinging the arm (clients up to 26.2)
+  noswing:
+    enabled: true
+    alert: 3
+    kick: 15
+
+  # Automatic clicking
+  autoclicker:
+    enabled: true
+    alert: 3
+    kick: 20
+
+  # Mouse movement that does not match a real mouse
+  aimgcd:
+    enabled: true
+    alert: 4
+    kick: 0
+
+  # Snapping the view to a target and back
+  aimsnap:
+    enabled: true
+    alert: 3
+    kick: 20
+
+  # Following a target with unnatural accuracy
+  aimlock:
+    enabled: true
+    alert: 3
+    kick: 20
+
+  # ----- World -----
+
+  # Breaking blocks too fast
+  fastbreak:
+    enabled: true
+    alert: 3
+    kick: 20
+
+  # Breaking several blocks at once or without looking
+  nuker:
+    enabled: true
+    alert: 3
+    kick: 20
+
+  # Reaching blocks that are too far away
+  blockreach:
+    enabled: true
+    alert: 3
+    kick: 20
+
+  # Building without looking at the block
+  scaffold:
+    enabled: true
+    alert: 3
+    kick: 20
+
+  # Placing blocks in the air
+  airplace:
+    enabled: true
+    alert: 2
+    kick: 15
+
+  # Placing several blocks in one tick
+  fastplace:
+    enabled: true
+    alert: 2
+    kick: 15
+
+  # ----- Inventory -----
+
+  # Clicking in the inventory while walking
+  inventorymove:
+    enabled: true
+    alert: 3
+    kick: 25
+
+  # Looting chests automatically
+  fastinventory:
+    enabled: true
+    alert: 3
+    kick: 0
